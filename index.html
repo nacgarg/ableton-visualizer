@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ableton Visualizer</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <div id="app">
+    <header class="app-header" id="app-header">
+      <div class="file-upload">
+        <input type="file" id="als-input" accept=".als" hidden>
+        <button id="upload-btn" class="btn">Load .als</button>
+        <button id="folder-btn" class="btn" title="Select project folder">Folder</button>
+        <button id="add-samples-btn" class="btn" disabled title="Add sample folders">+ Samples</button>
+        <span id="file-name" class="file-name"></span>
+      </div>
+      <div class="transport">
+        <button id="stop-btn" class="btn transport-btn" disabled>Stop</button>
+        <button id="play-btn" class="btn transport-btn" disabled>Play</button>
+        <div class="time-display">
+          <span id="time-display">0.0.0</span>
+          <span id="tempo-display">-- BPM</span>
+        </div>
+      </div>
+      <div class="audio-controls">
+        <input type="file" id="audio-input" accept=".mp3,.wav,.flac,.ogg,.m4a,.aac" hidden>
+        <button id="load-audio-btn" class="btn">Audio</button>
+        <span id="audio-file-name" class="file-name"></span>
+        <div class="offset-control">
+          <label for="measure-offset">Offset:</label>
+          <input type="number" id="measure-offset" value="0" step="0.25" min="-999" max="999" title="Bar offset (e.g., 10.5 = 10 bars + 2 beats)">
+        </div>
+        <div class="volume-control">
+          <label for="volume-slider">Vol:</label>
+          <input type="range" id="volume-slider" min="0" max="100" value="100">
+        </div>
+      </div>
+      <div class="header-right">
+        <span id="track-count" class="track-info">No project loaded</span>
+        <button id="visual-settings-btn" class="btn btn-icon" title="Visual Settings">⚙</button>
+        <button id="hide-header-btn" class="btn btn-icon" title="Hide Header (H)">▲</button>
+      </div>
+    </header>
+    <button id="show-header-btn" class="show-header-btn hidden" title="Show Header (H)">▼</button>
+
+    <!-- Visual Settings Panel -->
+    <div id="visual-settings" class="settings-panel hidden">
+      <div class="settings-header">
+        <h3>Visual Settings</h3>
+        <button id="close-settings" class="btn btn-icon">×</button>
+      </div>
+      <div class="settings-content">
+        <div class="settings-section">
+          <h4>Display</h4>
+          <label class="setting-row">
+            <input type="checkbox" id="show-playhead" checked>
+            <span>Show Playhead</span>
+          </label>
+          <div class="setting-row">
+            <label for="zoom-slider">Zoom</label>
+            <input type="range" id="zoom-slider" min="2" max="128" value="32" step="2">
+            <span id="zoom-value">32</span>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h4>Timing</h4>
+          <div class="setting-row">
+            <label for="swing-select">Swing</label>
+            <select id="swing-select">
+              <option value="none">None</option>
+              <option value="light">Light (54%)</option>
+              <option value="medium" selected>Medium (66%)</option>
+              <option value="heavy">Heavy (75%)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h4>Effects</h4>
+          <label class="setting-row">
+            <input type="checkbox" id="chromatic-aberration" checked>
+            <span>Chromatic Aberration</span>
+          </label>
+          <div class="setting-row">
+            <label for="aberration-intensity">Intensity</label>
+            <input type="range" id="aberration-intensity" min="0" max="20" value="8" step="1">
+            <span id="aberration-value">8</span>
+          </div>
+          <label class="setting-row">
+            <input type="checkbox" id="note-glow" checked>
+            <span>Note Glow</span>
+          </label>
+          <div class="setting-row">
+            <label for="glow-intensity">Glow Intensity</label>
+            <input type="range" id="glow-intensity" min="0" max="40" value="20" step="2">
+            <span id="glow-value">20</span>
+          </div>
+          <label class="setting-row">
+            <input type="checkbox" id="parallax-enabled" checked>
+            <span>Parallax Depth</span>
+          </label>
+          <label class="setting-row">
+            <input type="checkbox" id="rainbow-mode">
+            <span>Rainbow Mode</span>
+          </label>
+          <div class="setting-row">
+            <label for="rainbow-speed">Rainbow Speed</label>
+            <input type="range" id="rainbow-speed" min="0.2" max="3" value="1" step="0.1">
+            <span id="rainbow-value">1x</span>
+          </div>
+          <label class="setting-row">
+            <input type="checkbox" id="note-trails">
+            <span>Note Trails</span>
+          </label>
+          <div class="setting-row">
+            <label for="trail-length">Trail Length</label>
+            <input type="range" id="trail-length" min="2" max="15" value="5" step="1">
+            <span id="trail-value">5</span>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h4>Animation</h4>
+          <div class="setting-row">
+            <label for="animation-speed">Note Animation</label>
+            <input type="range" id="animation-speed" min="100" max="800" value="400" step="50">
+            <span id="animation-value">400ms</span>
+          </div>
+          <div class="setting-row">
+            <label for="played-opacity">Played Note Opacity</label>
+            <input type="range" id="played-opacity" min="10" max="100" value="40" step="5">
+            <span id="opacity-value">40%</span>
+          </div>
+          <label class="setting-row">
+            <input type="checkbox" id="motion-blur">
+            <span>Motion Blur</span>
+          </label>
+          <div class="setting-row">
+            <label for="motion-blur-amount">Blur Amount</label>
+            <input type="range" id="motion-blur-amount" min="0.1" max="0.7" value="0.3" step="0.05">
+            <span id="motion-blur-value">0.3</span>
+          </div>
+          <label class="setting-row">
+            <input type="checkbox" id="pulse-beat">
+            <span>Pulse with Beat</span>
+          </label>
+          <div class="setting-row">
+            <label for="pulse-intensity">Pulse Intensity</label>
+            <input type="range" id="pulse-intensity" min="0.05" max="0.3" value="0.1" step="0.01">
+            <span id="pulse-value">0.1</span>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h4>Post Processing</h4>
+          <label class="setting-row">
+            <input type="checkbox" id="scanline">
+            <span>Scanlines</span>
+          </label>
+          <div class="setting-row">
+            <label for="scanline-intensity">Intensity</label>
+            <input type="range" id="scanline-intensity" min="0.1" max="0.6" value="0.3" step="0.05">
+            <span id="scanline-value">0.3</span>
+          </div>
+          <label class="setting-row">
+            <input type="checkbox" id="vignette">
+            <span>Vignette</span>
+          </label>
+          <div class="setting-row">
+            <label for="vignette-intensity">Intensity</label>
+            <input type="range" id="vignette-intensity" min="0.2" max="0.9" value="0.5" step="0.05">
+            <span id="vignette-value">0.5</span>
+          </div>
+          <label class="setting-row">
+            <input type="checkbox" id="bloom-effect">
+            <span>Bloom</span>
+          </label>
+          <div class="setting-row">
+            <label for="bloom-intensity">Intensity</label>
+            <input type="range" id="bloom-intensity" min="0.1" max="1" value="0.5" step="0.1">
+            <span id="bloom-value">0.5</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <main class="canvas-container">
+      <canvas id="visualizer"></canvas>
+      <canvas id="live-waveform" class="live-waveform-overlay"></canvas>
+      <div id="drop-overlay" class="drop-overlay">
+        <div class="drop-text">Drop .als file here</div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

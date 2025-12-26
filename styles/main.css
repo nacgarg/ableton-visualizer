@@ -1,0 +1,501 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0a0a0a;
+  color: #fff;
+  overflow: hidden;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 20px;
+  background: #1a1a1a;
+  border-bottom: 1px solid #333;
+  z-index: 10;
+}
+
+.file-upload {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.file-name {
+  color: #888;
+  font-size: 13px;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.btn {
+  background: #333;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+  background: #444;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.transport-btn {
+  min-width: 60px;
+}
+
+.transport-btn.playing {
+  background: #4a9eff;
+}
+
+.time-display {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-left: 12px;
+  font-family: 'SF Mono', Monaco, monospace;
+}
+
+.time-display span:first-child {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.time-display span:last-child {
+  font-size: 11px;
+  color: #888;
+}
+
+.zoom-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 16px;
+  font-size: 12px;
+  color: #888;
+}
+
+.zoom-control label {
+  color: #666;
+}
+
+.zoom-control input[type="range"] {
+  width: 100px;
+  height: 4px;
+  -webkit-appearance: none;
+  background: #333;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.zoom-control input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  background: #4a9eff;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+#zoom-value {
+  min-width: 60px;
+  font-family: 'SF Mono', Monaco, monospace;
+}
+
+.playhead-toggle {
+  display: flex;
+  align-items: center;
+  margin-left: 16px;
+  font-size: 12px;
+  color: #888;
+}
+
+.playhead-toggle label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.playhead-toggle input[type="checkbox"] {
+  cursor: pointer;
+}
+
+.track-info {
+  margin-left: auto;
+  font-size: 13px;
+  color: #888;
+}
+
+.canvas-container {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+#visualizer {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.drop-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(74, 158, 255, 0.1);
+  border: 3px dashed #4a9eff;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.drop-overlay.active {
+  display: flex;
+}
+
+.drop-text {
+  font-size: 24px;
+  color: #4a9eff;
+  font-weight: bold;
+}
+
+/* Track colors indicator */
+.track-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* Audio controls */
+.audio-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 16px;
+  border-left: 1px solid #333;
+}
+
+.audio-controls .file-name {
+  max-width: 150px;
+}
+
+.offset-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #888;
+}
+
+.offset-control label {
+  color: #666;
+}
+
+.offset-control input[type="number"] {
+  width: 60px;
+  padding: 4px 8px;
+  background: #222;
+  border: 1px solid #444;
+  border-radius: 3px;
+  color: #fff;
+  font-size: 12px;
+  font-family: 'SF Mono', Monaco, monospace;
+}
+
+.offset-control input[type="number"]:focus {
+  outline: none;
+  border-color: #4a9eff;
+}
+
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #888;
+}
+
+.volume-control label {
+  color: #666;
+}
+
+.volume-control input[type="range"] {
+  width: 60px;
+  height: 4px;
+  -webkit-appearance: none;
+  background: #333;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.volume-control input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 10px;
+  background: #4a9eff;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Swing control */
+.swing-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 12px;
+  font-size: 12px;
+  color: #888;
+}
+
+.swing-control label {
+  color: #666;
+}
+
+.swing-control select {
+  padding: 4px 8px;
+  background: #222;
+  border: 1px solid #444;
+  border-radius: 3px;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.swing-control select:focus {
+  outline: none;
+  border-color: #4a9eff;
+}
+
+/* Header right section */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.track-info {
+  margin-left: 0;
+}
+
+.btn-icon {
+  padding: 6px 10px;
+  font-size: 14px;
+  min-width: auto;
+}
+
+/* Show header button (when header is hidden) */
+.show-header-btn {
+  position: fixed;
+  top: 8px;
+  right: 20px;
+  z-index: 100;
+  background: rgba(51, 51, 51, 0.8);
+  backdrop-filter: blur(4px);
+  border: 1px solid #444;
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: opacity 0.3s, background 0.2s;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.show-header-btn.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.show-header-btn:hover {
+  background: rgba(68, 68, 68, 0.9);
+}
+
+.show-header-btn.hidden {
+  display: none;
+}
+
+/* Header hidden state */
+.app-header.hidden {
+  display: none;
+}
+
+/* Settings Panel */
+.settings-panel {
+  position: fixed;
+  top: 60px;
+  right: 20px;
+  width: 280px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  z-index: 50;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.settings-panel.hidden {
+  display: none;
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #333;
+}
+
+.settings-header h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.settings-content {
+  padding: 12px 16px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.settings-section {
+  margin-bottom: 16px;
+}
+
+.settings-section:last-child {
+  margin-bottom: 0;
+}
+
+.settings-section h4 {
+  font-size: 11px;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #ccc;
+}
+
+.setting-row:last-child {
+  margin-bottom: 0;
+}
+
+.setting-row label:first-child {
+  flex: 1;
+  color: #888;
+}
+
+.setting-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #4a9eff;
+}
+
+.setting-row input[type="range"] {
+  width: 80px;
+  height: 4px;
+  -webkit-appearance: none;
+  background: #333;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.setting-row input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  background: #4a9eff;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.setting-row select {
+  padding: 4px 8px;
+  background: #222;
+  border: 1px solid #444;
+  border-radius: 3px;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.setting-row select:focus {
+  outline: none;
+  border-color: #4a9eff;
+}
+
+.setting-row span:last-child {
+  min-width: 35px;
+  text-align: right;
+  font-family: 'SF Mono', Monaco, monospace;
+  font-size: 11px;
+  color: #666;
+}
+
+/* Scrollbar for settings */
+.settings-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.settings-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.settings-content::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 3px;
+}
+
+.settings-content::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Live Waveform Visualizer - Overlay at top */
+.live-waveform-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  pointer-events: none;
+  z-index: 5;
+}
